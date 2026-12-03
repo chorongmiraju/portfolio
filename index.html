@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -97,6 +96,13 @@ figure:has(video){cursor:default}
 .r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r2 figure{aspect-ratio:1}
 .r3{grid-template-columns:repeat(3,minmax(0,1fr))}.r3 figure{aspect-ratio:3/4}
 .gr figure{aspect-ratio:1!important}
+.jrow{display:flex;gap:clamp(10px,1.6vw,20px);align-items:stretch}.jrow figure{flex:var(--r) 1 0;aspect-ratio:var(--r)}
+.concept{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 40px;align-items:start;margin-bottom:clamp(22px,3vw,36px)}
+.concept .cq{margin:0;font:400 clamp(26px,3vw,36px)/1.3 "Bodoni Moda",Pretendard,serif}
+.concept div p{margin:0 0 10px;font-size:16px;line-height:1.85;color:#3d3934;max-width:62ch}
+.goods{grid-template-columns:repeat(4,minmax(0,1fr))}.goods figure{aspect-ratio:3/4}
+.goods3{grid-template-columns:repeat(3,minmax(0,1fr))}.goods3 figure{aspect-ratio:3/4}
+.render{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.render figure{aspect-ratio:3/4}.render .wide{aspect-ratio:3/2}
 .r4{grid-template-columns:repeat(4,minmax(0,1fr))}.r4 figure{aspect-ratio:1}
 .r5{grid-template-columns:repeat(5,minmax(0,1fr))}.r5 figure{aspect-ratio:1}
 .r9{grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}.r9 figure{aspect-ratio:1}
@@ -132,23 +138,27 @@ figure:has(video){cursor:default}
 
 @media(max-width:900px){
  .toc{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bh{grid-template-columns:minmax(0,1fr)}
+ .bh,.concept{grid-template-columns:minmax(0,1fr)}
  .r9{grid-template-columns:repeat(5,minmax(0,1fr))}
  .mix{grid-template-columns:repeat(2,minmax(0,1fr))}.mix figure{aspect-ratio:3/4!important}
  .tee{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .goods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .render{grid-template-columns:repeat(3,minmax(0,1fr))}.render .wide{grid-column:1/-1;aspect-ratio:3/2}
  .prod,.r4{grid-template-columns:repeat(2,minmax(0,1fr))}
  .proc{grid-template-columns:repeat(2,minmax(0,1fr))}.proc div:nth-child(3){border-left:0}
 }
 @media(max-width:600px){
  .bar b{display:none}.bar .wrap{justify-content:space-between}.bar a{font-size:12px}
  .cn{font-size:10px;letter-spacing:.1em}
- .r3{grid-template-columns:repeat(2,minmax(0,1fr))}.r3:not(.gr) figure:first-child{grid-column:span 2;aspect-ratio:4/3}
+ .r3{grid-template-columns:repeat(2,minmax(0,1fr))}.r3:not(.gr):not(.goods) figure:first-child{grid-column:span 2;aspect-ratio:4/3}
  .r5,.r9{grid-template-columns:repeat(3,minmax(0,1fr))}
  .vid4{grid-template-columns:repeat(2,minmax(0,1fr))}.vid2{grid-template-columns:minmax(0,1fr)}
- .tee{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tee,.goods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .goods3{grid-template-columns:repeat(2,minmax(0,1fr))}.goods3 figure:last-child{grid-column:span 2;aspect-ratio:4/3}
  .pk3,.pk2{grid-template-columns:minmax(0,1fr)}
  .proc{grid-template-columns:minmax(0,1fr)}.proc div{border-left:0;padding-left:0}
  figcaption{opacity:1;font-size:11px}
+ .jrow{flex-wrap:wrap}.jrow figure{flex:0 0 calc(50% - 6px);aspect-ratio:3/4}.jrow figure img{object-fit:contain}
  .lead{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toc img{transition:none}}
@@ -184,25 +194,56 @@ figure:has(video){cursor:default}
   <div class="no">01</div>
   <h2 class="ttl"><i>mero</i><b>Character</b></h2>
   <div class="ko">캐릭터 디자인</div>
-  <p>안경을 쓴 토끼 캐릭터 메로를 기획부터 3D 모델링, 한복 에디션, 키링 굿즈, 모션 영상까지 하나의 IP로 키웠습니다.</p>
-  <ul class="chips"><li>메로 IP · 굿즈</li><li>3D 렌더 · 연출</li><li>모션 영상</li></ul>
+  <p>안경 쓴 토끼 ‘직장인 메로’를 기획하고, 3D 모델링부터 굿즈 생산, 모션 영상까지 하나의 브랜드 IP로 키웠습니다.</p>
+  <ul class="chips"><li>직장인 메로 IP</li><li>3D 렌더 · AI 연출</li><li>굿즈</li><li>모션 영상</li></ul>
  </div>
 
- <div class="page"><div class="wrap">
-  <div class="bh"><span class="tag">01 Character</span><h3>메로 IP · 굿즈</h3><p>한복 에디션 컬러 갓 5종과 키링, 실물 샘플까지 이어진 제품 라인입니다.</p></div>
-  <div class="row r3">
-   <figure tabindex="0"><img src="a/img04.jpg" alt="메로 컬러 갓 5종" loading="lazy"><figcaption>컬러 갓 5종 · 블랙 네이비 민트 핑크 화이트</figcaption></figure>
-   <figure tabindex="0"><img src="a/img02.jpg" alt="가방에 달린 메로 키링" loading="lazy"><figcaption>메로 키링 · 굿즈 연출 (배경 AI 생성)</figcaption></figure>
-   <figure tabindex="0"><img src="a/img05.jpg" alt="메로 인형 실물 샘플" loading="lazy"><figcaption>실물 샘플 · 한복 의상 확인</figcaption></figure>
+
+  <div class="page"><div class="wrap">
+  <div class="bh"><span class="tag">01 Character</span><h3>메로 IP · 직장인 메로</h3><p>공감형 일상 스토리로 제품을 알리는 브랜드 캐릭터입니다.</p></div>
+  <div class="concept">
+   <p class="cq">“아직도 수요일이라고..?”</p>
+   <div>
+    <p>‘직장인 메로’는 출근길, 회의, 퇴근 직전의 피로처럼 누구나 겪는 직장 생활의 순간을 소재로 공감형 일상 스토리를 풀어내는 브랜드 캐릭터입니다.</p>
+    <p>메로가 이야기 속에서 자사몰 제품을 자연스럽게 입고, 들고, 사용하도록 설계해 광고처럼 느껴지지 않으면서도 제품 노출과 브랜드 호감도를 함께 높이는 콘텐츠 마케팅의 중심 역할을 맡았습니다.</p>
+   </div>
+  </div>
+  <div class="row jrow">
+   <figure tabindex="0" style="--r:0.719"><img src="a/ip4.jpg" alt="출근 준비하는 메로" loading="lazy"><figcaption>“잠깐 눈감았다 떴는데 출근 실화냐”</figcaption></figure>
+   <figure tabindex="0" style="--r:0.757"><img src="a/ip5.jpg" alt="사무실에서 일하는 메로" loading="lazy"><figcaption>업무 중인 메로</figcaption></figure>
+   <figure tabindex="0" style="--r:0.806"><img src="a/ip2.jpg" alt="책상에서 일하는 메로" loading="lazy"><figcaption>“아직도 수요일이라고..?”</figcaption></figure>
+  </div>
+  <div class="gap"></div>
+  <div class="row jrow">
+   <figure tabindex="0" style="--r:0.816"><img src="a/ip3.jpg" alt="회의 중인 메로와 동료들" loading="lazy"><figcaption>회의실의 속마음</figcaption></figure>
+   <figure tabindex="0" style="--r:0.617"><img src="a/ip0.jpg" alt="수영장에서 휴가를 즐기는 메로" loading="lazy"><figcaption>휴가 중인 메로</figcaption></figure>
+   <figure tabindex="0" style="--r:0.788"><img src="a/ip1.jpg" alt="갓을 쓰고 인사하는 메로" loading="lazy"><figcaption>갓 쓴 메로 · 시즌 캐릭터</figcaption></figure>
   </div>
  </div></div>
 
  <div class="page soft"><div class="wrap">
-  <div class="bh"><span class="tag">01 Character</span><h3>3D 렌더 · 연출</h3><p>플러시 질감은 유지하고 소품을 바꿔 시즌과 제품군마다 다른 얼굴을 보여줍니다.</p></div>
-  <div class="row r3">
+  <div class="bh"><span class="tag">01 Character</span><h3>3D 렌더 · AI 연출</h3><p>플러시 질감은 유지하고 소품을 바꿔 시즌과 제품군마다 다른 얼굴을 보여줍니다.</p></div>
+  <div class="row render">
+   <figure class="wide" tabindex="0"><img src="a/img04.jpg" alt="메로 컬러 갓 5종" loading="lazy"><figcaption>컬러 갓 5종 · AI 연출 · 블랙 네이비 민트 핑크 화이트</figcaption></figure>
    <figure tabindex="0"><img src="a/img03.jpg" alt="한복 에디션 메로 두 마리" loading="lazy"><figcaption>한복 에디션 · Expo (배경 AI 생성)</figcaption></figure>
    <figure tabindex="0"><img src="a/img01.jpg" alt="한복 메로 3D 렌더" loading="lazy"><figcaption>3D 모델링 렌더</figcaption></figure>
    <figure tabindex="0"><img src="a/img00.jpg" alt="메로 인형이 달린 가방을 든 모델" loading="lazy"><figcaption>가방 연출 컷 · NUMERO31 (AI 연출)</figcaption></figure>
+  </div>
+ </div></div>
+
+ <div class="page"><div class="wrap">
+  <div class="bh"><span class="tag">01 Character</span><h3>메로 굿즈</h3><p>키링, 토트백, 사원증까지 이어진 메로 굿즈 라인입니다. 도식화와 실물 제품컷을 함께 담았습니다.</p></div>
+  <div class="row goods">
+   <figure tabindex="0"><img src="a/img02.jpg" alt="가방에 달린 메로 키링" loading="lazy"><figcaption>메로 키링 · 굿즈 연출 (배경 AI 생성)</figcaption></figure>
+   <figure tabindex="0"><img src="a/m_key_stripe.jpg" alt="스트라이프 니트 메로 키링 제품컷" loading="lazy"><figcaption>메로 키링 · 스트라이프 니트</figcaption></figure>
+   <figure tabindex="0"><img src="a/m_key_beige.jpg" alt="베이지 터틀넥 메로 키링 제품컷" loading="lazy"><figcaption>메로 키링 · 베이지 터틀넥</figcaption></figure>
+   <figure tabindex="0"><img src="a/img05.jpg" alt="메로 인형 실물 샘플" loading="lazy"><figcaption>실물 샘플 · 한복 의상 확인</figcaption></figure>
+  </div>
+  <div class="gap"></div>
+  <div class="row goods3">
+   <figure class="fitw" tabindex="0"><img src="a/m_tote.jpg" alt="큐피드 메로 그래픽 토트백 도식화" loading="lazy"><figcaption>큐피드 메로 토트백 · 도식화</figcaption></figure>
+   <figure tabindex="0"><img src="a/m_tote_real.jpg" alt="큐피드 메로 토트백 실물" loading="lazy"><figcaption>큐피드 메로 토트백 · 실물</figcaption></figure>
+   <figure tabindex="0"><img src="a/m_idcard.jpg" alt="KIM MERO 사원증 3D 렌더" loading="lazy"><figcaption>메로 사원증 · 3D 렌더</figcaption></figure>
   </div>
  </div></div>
 
