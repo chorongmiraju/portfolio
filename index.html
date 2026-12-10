@@ -100,11 +100,11 @@ main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) max(3vw,12px) 6
 .items .im.ph2 em{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mute)}
 
 /* part divider */
-.pd{min-height:clamp(320px,52vh,520px);display:grid;align-content:end;gap:18px}
-.pd .k{font:600 12px Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
-.pd h2{margin:0;font-size:clamp(52px,10vw,132px)}
-.pd p{margin:0;max-width:600px;font-size:16px;line-height:1.85;opacity:.85}
-.pd ol{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px clamp(24px,4vw,56px);align-items:end;padding-block:clamp(26px,3.4vw,42px)}
+.pd .k{grid-column:1/-1;font:600 12px Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.pd h2{grid-row:2/4;margin:0;font-size:clamp(34px,4.8vw,62px)}
+.pd p{margin:0;max-width:600px;font-size:15px;line-height:1.8;opacity:.85}
+.pd ol{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
 .pd ol a{display:inline-block;border:1px solid rgba(255,255,255,.35);padding:6px 14px;text-decoration:none;font:500 13px Archivo,Pretendard,sans-serif;min-height:36px}
 .pd ol a:hover{background:var(--paper);color:var(--ink)}
 
@@ -161,6 +161,12 @@ figure:has(video){cursor:default}
 .ph-slot b{display:block;font:400 14px "Archivo Black",sans-serif;letter-spacing:.04em}
 .ph-slot span{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
 .notice{margin:0 0 20px;font-size:13px;color:var(--mute)}
+.tx{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.4vw,30px) clamp(10px,1.4vw,18px);align-items:start}
+.tx-c{grid-column:span 2}.tx-c:nth-child(n+4){grid-column:span 3}
+.tx-c figure{aspect-ratio:1}.tx-c:nth-child(n+4) figure{aspect-ratio:3/2}
+.tx-c h3{margin:14px 0 4px;font-size:17px;font-weight:650}
+.tx-c p{margin:0;font-size:14px;line-height:1.7;color:#3a3834}
+.tx-c span{display:block;margin-top:6px;font:600 11px Archivo,Pretendard,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 /* 07 knit cake */
 .kv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(20px,3.4vw,48px);align-items:start}
 .kv figure{aspect-ratio:689/1224}
@@ -189,12 +195,14 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
 .lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%;translate:0 -50%}.lb .nx{right:12px;top:50%;translate:0 -50%}
 
 @media(max-width:900px){
- .about,.part,.ph,.bh,.concept,.kv{grid-template-columns:minmax(0,1fr)}
+ .about,.part,.ph,.bh,.concept,.kv,.pd{grid-template-columns:minmax(0,1fr)}
+ .pd h2{grid-row:auto}
  .kv figure{max-width:420px;width:100%;margin:0 auto}
  .ph{align-items:start}
  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
  .g4,.story{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tx{grid-template-columns:repeat(2,minmax(0,1fr))}.tx-c,.tx-c:nth-child(n+4){grid-column:auto}.tx-c:nth-child(n+4) figure{aspect-ratio:1}.tx-c:last-child{grid-column:1/-1}.tx-c:last-child figure{aspect-ratio:2/1}
  .render{grid-template-columns:repeat(3,minmax(0,1fr))}.render .wide{grid-column:1/-1}
  .about .pic{max-width:420px;margin:0 auto;width:100%}
 }
@@ -460,49 +468,28 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
   <header class="ph">
    <div class="no disp">04</div>
    <h2 class="disp">TEXTILE<small>원단 텍스타일 디자인</small></h2>
-   <p>전통 문양과 브랜드 모티프를 끊김 없는 리피트 패턴으로 그리고, 하나의 패턴을 여러 컬러웨이로 전개합니다.</p>
+   <p>전통 문양과 브랜드 모티프를 끊김 없는 리피트 패턴으로 그리고, 각 패턴을 여러 컬러웨이로 전개했습니다. 도안별 대표 컬러웨이입니다.</p>
   </header>
-  <div class="blk">
-   <div class="bh"><h3>연화 보더 · 4 컬러웨이</h3><p>연꽃 넝쿨 보더를 직조 질감 격자 위에 반복했습니다. 회갈, 청회, 청록, 미색.</p></div>
-   <div class="row g4">
-    <figure tabindex="0"><img src="a/img14.jpg" alt="연화 보더 회갈" loading="lazy"><figcaption>회갈</figcaption></figure>
-    <figure tabindex="0"><img src="a/img15.jpg" alt="연화 보더 청회" loading="lazy"><figcaption>청회</figcaption></figure>
-    <figure tabindex="0"><img src="a/img16.jpg" alt="연화 보더 청록" loading="lazy"><figcaption>청록</figcaption></figure>
-    <figure tabindex="0"><img src="a/img17.jpg" alt="연화 보더 미색" loading="lazy"><figcaption>미색</figcaption></figure>
+  <div class="row tx">
+   <div class="tx-c">
+    <figure tabindex="0"><img src="a/img15.jpg" alt="연화 보더 4 컬러웨이 중 청회" loading="lazy"><figcaption>연화 보더 · 4 컬러웨이 중 청회</figcaption></figure>
+    <h3>연화 보더</h3><p>연꽃 넝쿨 보더를 직조 질감 격자 위에 반복했습니다.</p><span>4 컬러웨이 중 청회</span>
    </div>
-  </div>
-  <div class="blk">
-   <div class="bh"><h3>잎 격자 · 4 컬러웨이</h3><p>네 갈래 잎 모티프를 사선 격자로 엮고, 바탕 체크와 선 색을 조절해 네 가지로 전개했습니다.</p></div>
-   <div class="row g4">
-    <figure tabindex="0"><img src="a/img24.jpg" alt="잎 격자 1" loading="lazy"></figure>
-    <figure tabindex="0"><img src="a/img27.jpg" alt="잎 격자 2" loading="lazy"></figure>
-    <figure tabindex="0"><img src="a/img29.jpg" alt="잎 격자 3" loading="lazy"></figure>
-    <figure tabindex="0"><img src="a/img32.jpg" alt="잎 격자 5" loading="lazy"></figure>
+   <div class="tx-c">
+    <figure tabindex="0"><img src="a/img32.jpg" alt="잎 격자 4 컬러웨이 중 그레이" loading="lazy"><figcaption>잎 격자 · 4 컬러웨이 중 그레이</figcaption></figure>
+    <h3>잎 격자</h3><p>네 갈래 잎 모티프를 사선 격자로 엮고, 바탕 체크와 선 색을 조절했습니다.</p><span>4 컬러웨이 중 그레이</span>
    </div>
-  </div>
-  <div class="blk">
-   <div class="bh"><h3>단청 격자</h3><p>단청 띠 문양을 겹쳐 쌓은 격자 패턴으로, 헤리티지 백 원단으로 기획했습니다.</p></div>
-   <div class="row g2 keep" style="max-width:860px;margin:0 auto">
-    <figure tabindex="0"><img src="a/img18.jpg" alt="단청 격자 라벤더" loading="lazy"><figcaption>라벤더</figcaption></figure>
-    <figure tabindex="0"><img src="a/img19.jpg" alt="단청 격자 세이지" loading="lazy"><figcaption>세이지</figcaption></figure>
+   <div class="tx-c">
+    <figure tabindex="0"><img src="a/img18.jpg" alt="단청 격자 2 컬러웨이 중 라벤더" loading="lazy"><figcaption>단청 격자 · 2 컬러웨이 중 라벤더</figcaption></figure>
+    <h3>단청 격자</h3><p>단청 띠 문양을 겹쳐 쌓은 격자 패턴으로, 헤리티지 백 원단으로 기획했습니다.</p><span>2 컬러웨이 중 라벤더</span>
    </div>
-  </div>
-  <div class="blk">
-   <div class="bh"><h3>모노그램 스트라이프</h3><p>꽃 문양과 브랜드 숫자 모티프 모노그램에 핀 스트라이프와 원단 질감을 단계별로 더했습니다.</p></div>
-   <div class="row g4">
-    <figure tabindex="0"><img src="a/n03.jpg" alt="모노그램 기본" loading="lazy"><figcaption>모노그램 기본</figcaption></figure>
-    <figure tabindex="0"><img src="a/n04.jpg" alt="스트라이프 결합" loading="lazy"><figcaption>스트라이프 결합</figcaption></figure>
-    <figure tabindex="0"><img src="a/n05.jpg" alt="원단 질감 적용" loading="lazy"><figcaption>원단 질감 적용</figcaption></figure>
-    <figure tabindex="0"><img src="a/n06.jpg" alt="블랙 데님 톤" loading="lazy"><figcaption>블랙 데님 톤</figcaption></figure>
+   <div class="tx-c">
+    <figure tabindex="0"><img src="a/n05.jpg" alt="모노그램 스트라이프 원단 질감 적용" loading="lazy"><figcaption>모노그램 스트라이프 · 원단 질감 적용</figcaption></figure>
+    <h3>모노그램 스트라이프</h3><p>꽃 문양과 브랜드 숫자 모티프 모노그램에 핀 스트라이프와 원단 질감을 더했습니다.</p><span>원단 질감 적용</span>
    </div>
-  </div>
-  <div class="blk">
-   <div class="bh"><h3>망점 플로럴 · 4 컬러웨이</h3><p>꽃과 새를 망점 질감으로 그린 올오버 프린트입니다.</p></div>
-   <div class="row g4">
-    <figure tabindex="0"><img src="a/n07.jpg" alt="모노" loading="lazy"><figcaption>모노</figcaption></figure>
-    <figure tabindex="0"><img src="a/n08.jpg" alt="블루 핑크" loading="lazy"><figcaption>블루 핑크</figcaption></figure>
-    <figure tabindex="0"><img src="a/n09.jpg" alt="틸" loading="lazy"><figcaption>틸</figcaption></figure>
-    <figure tabindex="0"><img src="a/n10.jpg" alt="오렌지" loading="lazy"><figcaption>오렌지</figcaption></figure>
+   <div class="tx-c">
+    <figure tabindex="0"><img src="a/n07.jpg" alt="망점 플로럴 4 컬러웨이 중 모노" loading="lazy"><figcaption>망점 플로럴 · 4 컬러웨이 중 모노</figcaption></figure>
+    <h3>망점 플로럴</h3><p>꽃과 새를 망점 질감으로 그린 올오버 프린트입니다.</p><span>4 컬러웨이 중 모노</span>
    </div>
   </div>
  </div>
