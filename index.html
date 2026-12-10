@@ -160,6 +160,18 @@ figure:has(video){cursor:default}
 .ph-slot b{display:block;font:400 14px "Archivo Black",sans-serif;letter-spacing:.04em}
 .ph-slot span{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
 .notice{margin:0 0 20px;font-size:13px;color:var(--mute)}
+/* 07 knit cake */
+.kv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(20px,3.4vw,48px);align-items:start}
+.kv figure{aspect-ratio:689/1224}
+.kv .cq{margin:0 0 14px;font:400 clamp(22px,2.6vw,30px)/1.25 "Archivo Black",Pretendard,sans-serif}
+.kv p{margin:0 0 12px;font-size:15px;line-height:1.85;color:#2e2c29;max-width:62ch}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.spec li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spec b{display:block;font:600 11px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.chips{display:flex;gap:10px;margin-top:20px}
+.chips span{flex:1;font:600 11px Archivo,sans-serif;letter-spacing:.04em}
+.chips i{display:block;height:44px;margin-bottom:6px;border:1px solid var(--line)}
+figure.stk{background:#fff}figure.stk img{object-fit:contain;padding:18%}
 
 /* contact */
 .contact{display:grid;gap:22px;min-height:clamp(320px,48vh,480px);align-content:center;text-align:center}
@@ -176,7 +188,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
 .lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%;translate:0 -50%}.lb .nx{right:12px;top:50%;translate:0 -50%}
 
 @media(max-width:900px){
- .about,.part,.ph,.bh,.concept{grid-template-columns:minmax(0,1fr)}
+ .about,.part,.ph,.bh,.concept,.kv{grid-template-columns:minmax(0,1fr)}
+ .kv figure{max-width:420px;width:100%;margin:0 auto}
  .ph{align-items:start}
  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -212,8 +225,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
  <a href="#package">03 Package</a>
  <a href="#textile">04 Textile</a>
  <span class="sep"></span>
- <a href="#butterfly">05 Package Concept</a>
- <a href="#motion">06 Motion Poster</a>
+ <a href="#knitcake">05 Knit Cake</a>
+ <a href="#butterfly">06 Package Concept</a>
+ <a href="#motion">07 Motion Poster</a>
  <span class="sep"></span>
  <a href="#contact">Contact</a>
 </div></nav>
@@ -270,9 +284,10 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
   </div>
   <div class="part">
    <h3 class="disp">PART 2<small>Personal Works · 개인 작업</small></h3>
-   <div class="items two">
-    <a href="#butterfly"><div class="im w"><img src="a/pk_card.jpg" alt="Where Butterflies Dream 카드" loading="lazy"></div><span class="n">05</span><span class="t">패키지 콘셉트</span><span class="d">Where Butterflies Dream</span></a>
-    <a href="#motion"><div class="im"><img src="a/mp_thumb.jpg" alt="Ethereal Garden 모션 포스터" loading="lazy"></div><span class="n">06</span><span class="t">모션 그래픽 포스터</span><span class="d">Eternal Bloom · Dream Walker · Ethereal Garden · Rêverie Lune</span></a>
+   <div class="items three">
+    <a href="#knitcake"><div class="im"><img src="a/kc_poster.jpg" alt="Knit Cake 키비주얼 포스터" loading="lazy"></div><span class="n">05</span><span class="t">시즌 캠페인 KV · 패키지</span><span class="d">Knit Cake · Lune &amp; Crème</span></a>
+    <a href="#butterfly"><div class="im w"><img src="a/pk_card.jpg" alt="Where Butterflies Dream 카드" loading="lazy"></div><span class="n">06</span><span class="t">패키지 콘셉트</span><span class="d">Where Butterflies Dream</span></a>
+    <a href="#motion"><div class="im"><img src="a/mp_thumb.jpg" alt="Ethereal Garden 모션 포스터" loading="lazy"></div><span class="n">07</span><span class="t">모션 그래픽 포스터</span><span class="d">Eternal Bloom · Dream Walker · Ethereal Garden · Rêverie Lune</span></a>
    </div>
   </div>
  </div>
@@ -498,17 +513,63 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
  <div class="body pd">
   <div class="k">Part 2 · 개인 작업</div>
   <h2 class="disp">PERSONAL<br>WORKS</h2>
-  <p>포트폴리오를 위해 새로 만든 개인 창작 작업입니다. 실무에서 다루지 못한 표현을 패키지 콘셉트와 모션 포스터로 확장했습니다.</p>
-  <ol><li><a href="#butterfly">05 Package Concept</a></li><li><a href="#motion">06 Motion Poster</a></li></ol>
+  <p>포트폴리오를 위해 새로 만든 개인 창작 작업입니다. 실무에서 다루지 못한 표현을 시즌 캠페인 키비주얼과 패키지, 패키지 콘셉트, 모션 포스터로 확장했습니다.</p>
+  <ol><li><a href="#knitcake">05 Knit Cake</a></li><li><a href="#butterfly">06 Package Concept</a></li><li><a href="#motion">07 Motion Poster</a></li></ol>
  </div>
 </section>
 
-<!-- 05 PACKAGE CONCEPT -->
-<section class="sheet" id="butterfly" data-ch>
- <div class="rail"><span>05 PACKAGE CONCEPT</span><span>PORTFOLIO</span></div>
+<!-- 05 KNIT CAKE -->
+<section class="sheet" id="knitcake" data-ch>
+ <div class="rail"><span>05 KNIT CAKE</span><span>PORTFOLIO</span></div>
  <div class="body">
   <header class="ph">
    <div class="no disp">05</div>
+   <h2 class="disp">KNIT CAKE<small>윈터 시즌 캠페인 KV · 패키지</small></h2>
+   <p>가상의 디저트 브랜드 Lune &amp; Crème의 겨울 시즌 캠페인으로, 키비주얼 포스터와 패키지 구성품까지 하나의 무드로 설계한 개인 프로젝트입니다.</p>
+  </header>
+  <div class="blk">
+   <div class="bh"><h3>Key Visual</h3><p>메인 포스터 · Blender 3D + Firefly 후보정</p></div>
+   <div class="kv">
+    <figure tabindex="0"><img src="a/kc_poster.jpg" alt="Knit Cake 윈터 시즌 키비주얼 포스터" loading="lazy"><figcaption>Knit Cake · Main Poster</figcaption></figure>
+    <div>
+     <p class="cq">Sweetness in Every Stitch.</p>
+     <p>겨울 스웨터의 케이블 니트를 케이크 위로 옮긴 윈터 시즌 키비주얼입니다. 크림 톤 본체에 3가닥 땋기와 로프 꼬임을 번갈아 둘러 손뜨개의 온기를 표현하고, 블랙 체리와 블랙 캔들·리본으로 단조로워지기 쉬운 크림 톤에 선명한 포인트를 더했습니다.</p>
+     <p>메인 비주얼은 Blender로 직접 모델링·렌더링한 뒤, Adobe Firefly로 후보정해 완성했습니다. 창밖의 차가운 눈 풍경과 골든 역광이 감도는 따뜻한 실내를 대비시켜 겨울 오후의 포근함을 연출했습니다.</p>
+     <ul class="spec">
+      <li><b>Client</b>Lune &amp; Crème (개인 프로젝트 · 가상 브랜드)</li>
+      <li><b>Role</b>콘셉트 · 3D 모델링 · 아트 디렉션 · 그래픽</li>
+      <li><b>Tools</b>Blender (Cycles) · Adobe Firefly · Adobe Illustrator</li>
+      <li><b>Year</b>2026</li>
+     </ul>
+     <div class="chips" aria-label="컬러 팔레트">
+      <span><i style="background:#F5E6D2"></i>#F5E6D2 · Main</span>
+      <span><i style="background:#F7C665"></i>#F7C665 · Foil</span>
+      <span><i style="background:#1E1B1C"></i>#1E1B1C · Text</span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="blk">
+   <div class="bh"><h3>Packaging</h3><p>케이크 박스 · 쇼핑백 · 행택 · 실 스티커로 이어지는 니트 모티프</p></div>
+   <div class="jrow">
+    <figure tabindex="0" style="--r:1.45"><img src="a/kc_box.jpg" alt="크림 게이블 케이크 박스, 꼬임 로프 프레임과 털실 뭉치 일러스트" loading="lazy"><figcaption>Cake Box · 꼬임 로프 프레임과 털실 뭉치 일러스트</figcaption></figure>
+    <figure tabindex="0" style="--r:1.129"><img src="a/kc_bag.jpg" alt="케이블 니트 엠보싱 크림 쇼핑백, 블랙 새틴 리본 손잡이" loading="lazy"><figcaption>Shopping Bag · 케이블 니트 엠보싱 · 블랙 새틴 리본</figcaption></figure>
+   </div>
+   <div class="gap"></div>
+   <div class="jrow">
+    <figure tabindex="0" style="--r:1.27"><img src="a/kc_tag.jpg" alt="블랙 스톡지 행택, 골드 스크립트 로고와 크림 라인 케이크 일러스트" loading="lazy"><figcaption>Hang Tag · 골드 스크립트 로고 · 스캘럽 커팅</figcaption></figure>
+    <figure tabindex="0" class="stk" style="--r:1"><img src="a/kc_sticker.jpg" alt="리본과 털실 뭉치 체리 모티프의 블랙 원형 실 스티커" loading="lazy"><figcaption>Seal Sticker · 리본과 털실 뭉치 체리</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 06 PACKAGE CONCEPT -->
+<section class="sheet" id="butterfly" data-ch>
+ <div class="rail"><span>06 PACKAGE CONCEPT</span><span>PORTFOLIO</span></div>
+ <div class="body">
+  <header class="ph">
+   <div class="no disp">06</div>
    <h2 class="disp">PACKAGE<small>패키지 콘셉트 · Where Butterflies Dream</small></h2>
    <p>나비 실루엣 안에 황금빛 풍경을 담은 라벨을 만들고, 선물 포장과 카드로 이어지는 패키지 세트로 전개한 개인 작업입니다.</p>
   </header>
@@ -519,12 +580,12 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
  </div>
 </section>
 
-<!-- 06 MOTION POSTER -->
+<!-- 07 MOTION POSTER -->
 <section class="sheet" id="motion" data-ch>
- <div class="rail"><span>06 MOTION POSTER</span><span>PORTFOLIO</span></div>
+ <div class="rail"><span>07 MOTION POSTER</span><span>PORTFOLIO</span></div>
  <div class="body">
   <header class="ph">
-   <div class="no disp">06</div>
+   <div class="no disp">07</div>
    <h2 class="disp">MOTION<small>모션 그래픽 포스터 · 4 works</small></h2>
    <p>정지된 포스터에 움직임을 더해 시선을 붙잡는 모션 그래픽 시리즈입니다.</p>
   </header>
@@ -537,13 +598,13 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
  </div>
 </section>
 
-<!-- 07 GRAPHIC POSTER: 작업 완성 후 공개 (숨김)
+<!-- 08 GRAPHIC POSTER: 작업 완성 후 공개 (숨김)
 
 <section class="sheet" id="poster" data-ch>
- <div class="rail"><span>07 GRAPHIC POSTER</span><span>PORTFOLIO</span></div>
+ <div class="rail"><span>08 GRAPHIC POSTER</span><span>PORTFOLIO</span></div>
  <div class="body">
   <header class="ph">
-   <div class="no disp">07</div>
+   <div class="no disp">08</div>
    <h2 class="disp">POSTER<small>2D 그래픽 포스터 · 3 works</small></h2>
    <p>타이포그래피와 일러스트를 중심으로 한 2D 그래픽 포스터 시리즈입니다.</p>
   </header>
