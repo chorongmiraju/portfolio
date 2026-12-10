@@ -552,7 +552,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
   <div class="blk">
    <div class="bh"><h3>Packaging</h3><p>케이크 박스 · 쇼핑백 · 행택 · 실 스티커로 이어지는 니트 모티프</p></div>
    <div class="jrow">
-    <figure tabindex="0" style="--r:1.45"><img src="a/kc_box.jpg" alt="크림 게이블 케이크 박스, 꼬임 로프 프레임과 털실 뭉치 일러스트" loading="lazy"><figcaption>Cake Box · 꼬임 로프 프레임과 털실 뭉치 일러스트</figcaption></figure>
+    <figure tabindex="0" style="--r:1"><img src="a/kc_box.jpg" alt="크림 게이블 케이크 박스, 꼬임 로프 프레임과 털실 뭉치 일러스트" loading="lazy"><figcaption>Cake Box · 꼬임 로프 프레임과 털실 뭉치 일러스트</figcaption></figure>
     <figure tabindex="0" style="--r:1.129"><img src="a/kc_bag.jpg" alt="케이블 니트 엠보싱 크림 쇼핑백, 블랙 새틴 리본 손잡이" loading="lazy"><figcaption>Shopping Bag · 케이블 니트 엠보싱 · 블랙 새틴 리본</figcaption></figure>
    </div>
    <div class="gap"></div>
@@ -644,7 +644,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
  const open=f=>{list=[...f.closest('.blk,.body').querySelectorAll('figure')].filter(x=>x.querySelector('img'));i=list.indexOf(f);last=f;show();lb.classList.add('on');lb.querySelector('.x').focus()};
  const close=()=>{lb.classList.remove('on');last&&last.focus()};
  const step=d=>{i=(i+d+list.length)%list.length;show()};
- document.querySelectorAll('.row figure').forEach(f=>{if(!f.querySelector('img'))return;
+ new Set(document.querySelectorAll('.row figure,.kv figure,.jrow figure')).forEach(f=>{if(!f.querySelector('img'))return;
   f.addEventListener('click',()=>open(f));
   f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f)}})});
  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
