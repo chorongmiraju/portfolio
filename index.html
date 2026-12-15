@@ -69,6 +69,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) max(3vw,12px) 6
 .about .pic img{width:100%;height:100%;object-fit:cover}
 .about h2{margin:0 0 18px;font-size:clamp(32px,4.4vw,52px)}
 .about .lead{font-size:16px;line-height:1.9;margin:0 0 22px;color:#2e2c29}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.links .mail{display:inline-flex;align-items:center;gap:.45em}
+.ic{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .vals{display:grid;gap:0;margin:0 0 22px;padding:0;list-style:none;border-top:1px solid var(--line)}
 .vals li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .vals b{font:400 15px "Archivo Black",sans-serif}
@@ -133,7 +136,7 @@ figure.fitw{background:#fff}figure.fitw img{object-fit:contain;padding:5%}
 figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(15,13,11,.7));opacity:0;transition:opacity .3s}
 figure:hover figcaption,figure:focus-visible figcaption{opacity:1}
 figure:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-figure:has(video){cursor:default}
+figure:has(video){cursor:zoom-in}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g2 figure{aspect-ratio:1}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g3 figure{aspect-ratio:3/4}
 .g3.sq figure{aspect-ratio:1}
@@ -141,7 +144,7 @@ figure:has(video){cursor:default}
 .g4.tall figure{aspect-ratio:3/4}
 .g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g5 figure{aspect-ratio:1}
 .g5.tee figure{aspect-ratio:4/5;background:#efece6}
-.render{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.render figure{aspect-ratio:3/4}.render .wide{aspect-ratio:3/2}
+.render{grid-template-columns:minmax(0,1fr) minmax(0,2fr) repeat(4,minmax(0,1fr))}.render figure{aspect-ratio:3/4}.render .wide{aspect-ratio:3/2}
 .pk2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center}.pk2 figure:first-child{aspect-ratio:16/10}.pk2 figure:last-child{aspect-ratio:1;background:#fff}
 .jrow{display:flex;gap:clamp(10px,1.4vw,18px);align-items:stretch}.jrow figure{flex:var(--r) 1 0;aspect-ratio:var(--r)}
 .gap{height:clamp(10px,1.4vw,18px)}
@@ -189,7 +192,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(18,16,14,.94);display:none;align-items:center;justify-content:center;padding:56px 16px}
-.lb.on{display:flex}.lb img{max-height:100%;max-width:100%;object-fit:contain}
+.lb.on{display:flex}.lb img,.lb video{max-height:100%;max-width:100%;object-fit:contain}.lb [hidden]{display:none}
 .lb p{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#ddd;font-size:13px;margin:0}
 .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;width:48px;height:48px;font-size:22px;cursor:pointer}
 .lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%;translate:0 -50%}.lb .nx{right:12px;top:50%;translate:0 -50%}
@@ -203,7 +206,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
  .g4,.story{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tx{grid-template-columns:repeat(2,minmax(0,1fr))}.tx-c,.tx-c:nth-child(n+4){grid-column:auto}.tx-c:nth-child(n+4) figure{aspect-ratio:1}.tx-c:last-child{grid-column:1/-1}.tx-c:last-child figure{aspect-ratio:2/1}
- .render{grid-template-columns:repeat(3,minmax(0,1fr))}.render .wide{grid-column:1/-1}
+ .render{grid-template-columns:repeat(3,minmax(0,1fr))}.render .wide{grid-column:1/-1;order:-1}
  .about .pic{max-width:420px;margin:0 auto;width:100%}
 }
 @media(max-width:600px){
@@ -271,7 +274,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
     <li><b>03</b><div><strong>생산형 그래픽</strong><span>나염·자수·원단 프린트에 맞춘 도안과 컬러웨이 전개</span></div></li>
    </ul>
    <ul class="tools"><li>Illustrator</li><li>Photoshop</li><li>Figma</li><li>Premiere Pro</li><li>Blender</li></ul>
-   <a class="mail" href="mailto:jmr2680806@gmail.com">jmr2680806@gmail.com</a>
+   <div class="links"><a class="mail" href="mailto:jmr2680806@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>jmr2680806@gmail.com</a><!-- 인스타그램 보류: <a class="mail" href="https://www.instagram.com/mira_moon/" target="_blank" rel="noopener" aria-label="인스타그램 @mira_moon (새 창)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg>@mira_moon</a> --></div>
   </div>
  </div>
 </section>
@@ -346,27 +349,24 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
   </div>
 
   <div class="blk">
-   <div class="bh"><h3>3D 렌더 · AI 연출</h3><p>플러시 질감은 유지하고 소품을 바꿔 시즌과 제품군마다 다른 얼굴을 보여줍니다.</p></div>
+   <div class="bh"><h3>3D 렌더 · AI 연출</h3><p>직접 3D로 모델링한 메로를 굿즈 목업, 한복 에디션, 제품 연출 컷에 활용했습니다. 배경과 장면은 AI로 연출했습니다.</p></div>
    <div class="row render">
+    <figure tabindex="0"><img src="a/img02.jpg" alt="가방에 달린 메로 키링" loading="lazy"><figcaption>메로 키링 · 굿즈 연출 (배경 AI 생성)</figcaption></figure>
     <figure class="wide" tabindex="0"><img src="a/img04.jpg" alt="메로 컬러 갓 5종" loading="lazy"><figcaption>컬러 갓 5종 · AI 연출</figcaption></figure>
     <figure tabindex="0"><img src="a/img03.jpg" alt="한복 에디션 메로" loading="lazy"><figcaption>한복 에디션 · Expo (배경 AI 생성)</figcaption></figure>
     <figure tabindex="0"><img src="a/img01.jpg" alt="한복 메로 3D 렌더" loading="lazy"><figcaption>3D 모델링 렌더</figcaption></figure>
     <figure tabindex="0"><img src="a/img00.jpg" alt="메로 인형이 달린 가방을 든 모델" loading="lazy"><figcaption>가방 연출 컷 · NUMERO31 (AI 연출)</figcaption></figure>
+    <figure tabindex="0"><img src="a/m_idcard.jpg" alt="KIM MERO 사원증 3D 렌더" loading="lazy"><figcaption>메로 사원증 · 3D 렌더</figcaption></figure>
    </div>
   </div>
 
   <div class="blk">
-   <div class="bh"><h3>메로 굿즈</h3><p>키링, 토트백, 사원증까지 이어진 메로 굿즈 라인입니다. 도식화와 실물 제품컷을 함께 담았습니다.</p></div>
-   <div class="row g3">
-    <figure tabindex="0"><img src="a/img02.jpg" alt="가방에 달린 메로 키링" loading="lazy"><figcaption>메로 키링 · 굿즈 연출 (배경 AI 생성)</figcaption></figure>
+   <div class="bh"><h3>메로 굿즈</h3><p>키링과 토트백으로 이어진 메로 굿즈 라인입니다. 실물 샘플과 도식화, 제품컷을 함께 담았습니다.</p></div>
+   <div class="row g4 tall">
     <figure tabindex="0"><img src="a/m_key_beige.jpg" alt="베이지 터틀넥 메로 키링" loading="lazy"><figcaption>메로 키링 · 베이지 터틀넥</figcaption></figure>
     <figure tabindex="0"><img src="a/img05.jpg" alt="메로 인형 실물 샘플" loading="lazy"><figcaption>실물 샘플 · 한복 의상 확인</figcaption></figure>
-   </div>
-   <div class="gap"></div>
-   <div class="row g3">
     <figure class="fitw" tabindex="0"><img src="a/m_tote.jpg" alt="큐피드 메로 토트백 도식화" loading="lazy"><figcaption>큐피드 메로 토트백 · 도식화</figcaption></figure>
     <figure tabindex="0"><img src="a/m_tote_real.jpg" alt="큐피드 메로 토트백 실물" loading="lazy"><figcaption>큐피드 메로 토트백 · 실물</figcaption></figure>
-    <figure tabindex="0"><img src="a/m_idcard.jpg" alt="KIM MERO 사원증 3D 렌더" loading="lazy"><figcaption>메로 사원증 · 3D 렌더</figcaption></figure>
    </div>
   </div>
 
@@ -376,7 +376,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
     <figure><video src="a/v_seq6.mp4" autoplay muted loop playsinline aria-label="메로 숏폼"></video><figcaption>숏폼 · 리듬 챌린지 17초</figcaption></figure>
     <figure><video src="a/v_seq10.mp4" autoplay muted loop playsinline aria-label="크리스마스 스웨터 메로"></video><figcaption>홀리데이 에디션 · 11초</figcaption></figure>
     <figure><video src="a/v_seq7.mp4" autoplay muted loop playsinline aria-label="잔디에 누운 메로"></video><figcaption>잔디 위 메로 · 루프</figcaption></figure>
-    <figure tabindex="0"><img src="a/img39.jpg" alt="책상에서 일하는 메로 3D 스틸" loading="lazy"><figcaption>오피스 메로 · 3D 스틸</figcaption></figure>
+    <figure><video src="a/v_backroom.mp4" autoplay muted loop playsinline aria-label="직장인 메로 EP.01 백룸에 빠지다"></video><figcaption>EP.01 백룸에 빠지다 · 22초</figcaption></figure>
    </div>
    <div class="row wide2">
     <figure><video src="a/v_golf.mp4" autoplay muted loop playsinline aria-label="골프 메로 루프"></video><figcaption>골프 메로 · 루프</figcaption></figure>
@@ -619,20 +619,23 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
 </main>
 <footer>© 2026 Ju Mira. All rights reserved.</footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대">
- <img alt=""><p></p>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지·영상 확대">
+ <img alt=""><video muted loop playsinline controls hidden></video><p></p>
  <button class="x" aria-label="닫기">×</button><button class="pv" aria-label="이전">‹</button><button class="nx" aria-label="다음">›</button>
 </div>
 
 <script>
 {
- const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');
+ const lb=document.getElementById('lb'),im=lb.querySelector('img'),lv=lb.querySelector('video'),cap=lb.querySelector('p');
  let list=[],i=0,last=null;
- const show=()=>{const f=list[i],g=f.querySelector('img');im.src=g.src;im.alt=g.alt;cap.textContent=(f.querySelector('figcaption')||{}).textContent||g.alt};
- const open=f=>{list=[...f.closest('.blk,.body').querySelectorAll('figure')].filter(x=>x.querySelector('img'));i=list.indexOf(f);last=f;show();lb.classList.add('on');lb.querySelector('.x').focus()};
- const close=()=>{lb.classList.remove('on');last&&last.focus()};
+ const show=()=>{const f=list[i],v=f.querySelector('video'),g=f.querySelector('img'),c=(f.querySelector('figcaption')||{}).textContent;
+  if(v){im.hidden=true;lv.hidden=false;lv.src=v.currentSrc||v.src;lv.play().catch(()=>{});cap.textContent=c||v.getAttribute('aria-label')||''}
+  else{lv.pause();lv.removeAttribute('src');lv.hidden=true;im.hidden=false;im.src=g.src;im.alt=g.alt;cap.textContent=c||g.alt}};
+ const open=f=>{list=[...f.closest('.blk,.body').querySelectorAll('figure')].filter(x=>x.querySelector('img,video'));i=list.indexOf(f);last=f;show();lb.classList.add('on');lb.querySelector('.x').focus()};
+ const close=()=>{lv.pause();lb.classList.remove('on');last&&last.focus()};
  const step=d=>{i=(i+d+list.length)%list.length;show()};
- new Set(document.querySelectorAll('.row figure,.kv figure,.jrow figure')).forEach(f=>{if(!f.querySelector('img'))return;
+ new Set(document.querySelectorAll('.row figure,.kv figure,.jrow figure')).forEach(f=>{if(!f.querySelector('img,video'))return;
+  if(!f.hasAttribute('tabindex'))f.tabIndex=0;
   f.addEventListener('click',()=>open(f));
   f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f)}})});
  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
